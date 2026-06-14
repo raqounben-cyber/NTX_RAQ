@@ -1,0 +1,4 @@
+- [Wouter v3 Route API](wouter-v3-routes.md) — use `component` prop not `render` prop in <Route>, else blank page
+- [Express 5 TypeScript returns](express5-ts-returns.md) — use `res.json(); return;` pattern, NOT `return res.json()` to avoid TS7030
+- [Workspace libs rebuild order](lib-rebuild-order.md) — run `pnpm run typecheck:libs` after schema changes before leaf typecheck
+- [api-client-react exports](api-client-exports.md) — sub-paths like `./src/custom-fetch` must be in package.json `exports` field for Vite to resolve them
