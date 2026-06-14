@@ -17,11 +17,7 @@ export default function AdminUsers() {
   const queryClient = useQueryClient();
   const { user: currentUser } = useAuth();
 
-  const { data: usersData, isLoading } = useListUsers({
-    query: {
-      search: search || undefined,
-    }
-  });
+  const { data: usersData, isLoading } = useListUsers({ search: search || undefined });
 
   const updateUser = useUpdateUser();
 

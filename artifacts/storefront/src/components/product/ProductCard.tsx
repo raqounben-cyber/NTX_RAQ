@@ -1,50 +1,43 @@
 import { Link } from "wouter";
 import { Product } from "@workspace/api-client-react/src/generated/api.schemas";
-import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { formatCurrency } from "@/lib/utils";
 
 export function ProductCard({ product }: { product: Product }) {
-  const discount = product.comparePrice && product.comparePrice > product.price
-    ? Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)
-    : 0;
-
   const imageUrl = product.images && product.images.length > 0 
     ? product.images[0] 
-    : "https://placehold.co/600x800/e2e8f0/8492a6?text=No+Image";
+    : "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=600&auto=format&fit=crop";
 
   return (
-    <Link href={`/products/${product.id}`} className="group flex flex-col space-y-3 block">
-      <div className="relative overflow-hidden rounded-md bg-muted">
+    <Link href={`/products/${product.id}`} className="group flex flex-col space-y-4 block">
+      <div className="relative overflow-hidden bg-[#f0eee4] rounded-sm">
         <AspectRatio ratio={3/4}>
           <img 
             src={imageUrl} 
             alt={product.name} 
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105"
+            loading="lazy"
           />
         </AspectRatio>
-        {discount > 0 && (
-          <Badge variant="destructive" className="absolute top-2 right-2 px-2 py-0.5 font-semibold">
-            {discount}% OFF
-          </Badge>
-        )}
+        {/* Subtle overlay on hover */}
+        <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/5 pointer-events-none" />
+        
         {product.stock === 0 && (
-          <Badge variant="secondary" className="absolute top-2 left-2 bg-background/80 backdrop-blur-sm">
-            Out of Stock
-          </Badge>
+          <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-md px-3 py-1 text-xs font-medium uppercase tracking-widest text-foreground">
+            Sold Out
+          </div>
         )}
       </div>
-      <div className="flex flex-col space-y-1">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-medium leading-tight line-clamp-2">{product.name}</h3>
+      <div className="flex flex-col space-y-1.5 px-1">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="font-serif text-lg leading-tight line-clamp-2 text-foreground group-hover:text-foreground/80 transition-colors">
+            {product.name}
+          </h3>
         </div>
-        {product.category && (
-          <p className="text-xs text-muted-foreground">{product.category.name}</p>
-        )}
-        <div className="flex items-center gap-2 pt-1">
-          <span className="font-semibold">{formatCurrency(product.price)}</span>
+        <div className="flex items-center gap-3 pt-1">
+          <span className="text-sm tracking-wide text-foreground/80">{formatCurrency(product.price)}</span>
           {product.comparePrice && product.comparePrice > product.price && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-xs text-muted-foreground line-through tracking-wide">
               {formatCurrency(product.comparePrice)}
             </span>
           )}

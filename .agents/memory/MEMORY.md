@@ -2,3 +2,4 @@
 - [Express 5 TypeScript returns](express5-ts-returns.md) — use `res.json(); return;` pattern, NOT `return res.json()` to avoid TS7030
 - [Workspace libs rebuild order](lib-rebuild-order.md) — run `pnpm run typecheck:libs` after schema changes before leaf typecheck
 - [api-client-react exports](api-client-exports.md) — sub-paths like `./src/custom-fetch` must be in package.json `exports` field for Vite to resolve them
+- [Orval hook signatures](orval-hook-signatures.md) — hooks with params: `useListX(params?, options?)` NOT `useListX({ query: { params } })`; always add `queryKey` when passing `enabled`

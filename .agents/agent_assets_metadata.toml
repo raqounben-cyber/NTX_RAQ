@@ -1,0 +1,26 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "PXNwrVdJwjrbKtwZSd0T4"
+uri = "file://artifacts/storefront/public/images/hero-bg.jpg"
+type = "image"
+title = "luxury elegant fashion minimal interior background"
+
+[[outputs]]
+id = "9uHJOOFwuNwlLKO-um4vt"
+uri = "file://artifacts/storefront/public/images/cat_1.jpg"
+type = "image"
+title = "elegant luxury fashion minimal category"
+
+[[outputs]]
+id = "Su6Q3dFRDBmtxYno_X1Bo"
+uri = "file://artifacts/storefront/public/images/cat_2.jpg"
+type = "image"
+title = "elegant luxury fashion minimal category"
+
+[[outputs]]
+id = "tNq9OD1ER35Ud8OaHRRqD"
+uri = "file://artifacts/storefront/public/images/cat_3.jpg"
+type = "image"
+title = "elegant luxury fashion minimal category"

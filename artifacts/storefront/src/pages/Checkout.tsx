@@ -42,6 +42,7 @@ export default function Checkout() {
   const { data: cart, isLoading: isCartLoading } = useGetCart({
     query: {
       enabled: isAuthenticated,
+      queryKey: getGetCartQueryKey(),
     }
   });
 
@@ -63,8 +64,8 @@ export default function Checkout() {
   const onSubmit = (values: z.infer<typeof checkoutSchema>) => {
     if (!cart || cart.items.length === 0) {
       toast({
-        title: "Empty Cart",
-        description: "Your cart is empty. Add some products before checking out.",
+        title: "Empty Bag",
+        description: "Your bag is empty. Please select pieces before checking out.",
         variant: "destructive"
       });
       return;
@@ -102,34 +103,34 @@ export default function Checkout() {
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-24 text-center max-w-md">
-        <h1 className="text-3xl font-serif font-bold mb-4">Checkout Unavailable</h1>
-        <p className="text-muted-foreground mb-8">Your cart is empty.</p>
-        <Button asChild><Link href="/products">Browse Products</Link></Button>
+      <div className="container mx-auto px-6 py-32 text-center max-w-lg animate-fade-up">
+        <h1 className="text-4xl font-serif font-light mb-6">Checkout Unavailable</h1>
+        <p className="text-muted-foreground mb-10 font-light">Your selection is currently empty.</p>
+        <Button asChild className="rounded-sm h-12 px-8 tracking-widest text-xs uppercase"><Link href="/products">Return to Collection</Link></Button>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-serif font-bold tracking-tight mb-8">Checkout</h1>
+    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 animate-fade-up">
+      <h1 className="text-4xl md:text-5xl font-serif font-light tracking-tight mb-16 text-center">Secure Checkout</h1>
       
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 max-w-7xl mx-auto">
         <div className="lg:col-span-7 xl:col-span-8">
-          <div className="bg-card border rounded-xl p-6 md:p-8">
-            <h2 className="text-2xl font-serif font-bold mb-6">Shipping Information</h2>
+          <div className="bg-transparent">
+            <h2 className="text-xs font-semibold tracking-widest uppercase text-muted-foreground border-b border-border/50 pb-4 mb-10">Delivery Details</h2>
             
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" id="checkout-form">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" id="checkout-form">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <FormField
                     control={form.control}
                     name="shippingName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} />
+                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -140,9 +141,9 @@ export default function Checkout() {
                     name="shippingEmail"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email Address</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email Address</FormLabel>
                         <FormControl>
-                          <Input placeholder="john@example.com" {...field} />
+                          <Input type="email" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -150,15 +151,15 @@ export default function Checkout() {
                   />
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <FormField
                     control={form.control}
                     name="shippingPhone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Phone Number</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Contact Number</FormLabel>
                         <FormControl>
-                          <Input placeholder="+1 (555) 000-0000" {...field} />
+                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -169,9 +170,9 @@ export default function Checkout() {
                     name="shippingCity"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>City</FormLabel>
+                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">City / Emirate</FormLabel>
                         <FormControl>
-                          <Input placeholder="New York" {...field} />
+                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -184,9 +185,9 @@ export default function Checkout() {
                   name="shippingAddress"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Street Address</FormLabel>
+                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="123 Main St, Apt 4B" {...field} />
+                        <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" placeholder="Building, Street, Area" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -198,9 +199,9 @@ export default function Checkout() {
                   name="notes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Order Notes (Optional)</FormLabel>
+                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Concierge Notes (Optional)</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Special instructions for delivery..." className="resize-none" {...field} />
+                        <Textarea placeholder="Special instructions for delivery..." className="resize-none min-h-[100px] rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground p-4" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -212,66 +213,60 @@ export default function Checkout() {
         </div>
         
         <div className="lg:col-span-5 xl:col-span-4">
-          <div className="bg-muted/30 border rounded-xl p-6 sticky top-24">
-            <h2 className="text-xl font-semibold mb-6">Order Summary</h2>
+          <div className="bg-[#faf9f5] border border-border/50 rounded-sm p-8 md:p-10 sticky top-32">
+            <h2 className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-8 border-b border-border/50 pb-4">Order Summary</h2>
             
-            <div className="space-y-4 mb-6 max-h-[40vh] overflow-y-auto pr-2">
+            <div className="space-y-6 mb-10 max-h-[40vh] overflow-y-auto pr-4 scrollbar-hide">
               {cart.items.map((item) => (
-                <div key={item.id} className="flex gap-4">
-                  <div className="w-16 h-16 rounded-md overflow-hidden bg-muted border shrink-0">
+                <div key={item.id} className="flex gap-6">
+                  <div className="w-20 h-24 rounded-sm overflow-hidden bg-[#f0eee4] shrink-0 border border-border/30">
                     <img 
-                      src={item.product.images?.[0] || "https://placehold.co/100x100"} 
+                      src={item.product.images?.[0] || "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=200"} 
                       alt={item.product.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-center">
-                    <span className="font-medium text-sm line-clamp-1">{item.product.name}</span>
-                    <span className="text-xs text-muted-foreground">Qty: {item.quantity}</span>
-                  </div>
-                  <div className="font-medium text-sm flex items-center">
-                    {formatCurrency(item.product.price * item.quantity)}
+                    <span className="font-serif text-lg leading-tight line-clamp-2 mb-1">{item.product.name}</span>
+                    <span className="text-xs text-muted-foreground mb-2">Qty: {item.quantity}</span>
+                    <span className="font-medium tracking-wide text-sm">{formatCurrency(item.product.price * item.quantity)}</span>
                   </div>
                 </div>
               ))}
             </div>
             
-            <Separator className="mb-4" />
+            <Separator className="bg-border/50 mb-6" />
             
-            <div className="space-y-3 text-sm mb-6">
-              <div className="flex justify-between">
+            <div className="space-y-4 text-sm font-light mb-8">
+              <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-medium">{formatCurrency(cart.subtotal)}</span>
+                <span className="font-medium tracking-wide">{formatCurrency(cart.subtotal)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Shipping</span>
-                <span className="font-medium">Free</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Tax</span>
-                <span className="font-medium">Included</span>
+                <span className="font-medium">Complimentary</span>
               </div>
             </div>
             
-            <Separator className="mb-6" />
+            <Separator className="bg-border/50 mb-6" />
             
-            <div className="flex justify-between items-center mb-8">
-              <span className="font-bold text-lg">Total</span>
-              <span className="font-bold text-2xl">{formatCurrency(cart.total)}</span>
+            <div className="flex justify-between items-end mb-10">
+              <span className="font-serif text-xl">Total</span>
+              <span className="font-serif text-2xl tracking-wide">{formatCurrency(cart.total)}</span>
             </div>
             
             <Button 
               type="submit" 
               form="checkout-form" 
               size="lg" 
-              className="w-full h-14 text-base"
+              className="w-full h-14 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90 transition-all"
               disabled={createOrder.isPending}
             >
-              {createOrder.isPending ? "Processing..." : "Place Order"}
+              {createOrder.isPending ? "Processing..." : "Confirm Purchase"}
             </Button>
             
-            <p className="text-xs text-center text-muted-foreground mt-4">
-              By placing your order, you agree to our Terms of Service and Privacy Policy.
+            <p className="text-[10px] uppercase tracking-widest text-center text-muted-foreground mt-6 font-light leading-relaxed">
+              By confirming, you accept our bespoke terms of service and privacy policy.
             </p>
           </div>
         </div>

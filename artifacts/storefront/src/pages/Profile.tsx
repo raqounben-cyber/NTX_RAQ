@@ -10,11 +10,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { User as UserIcon, Mail, MapPin, Phone } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const profileSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters" }),
+  name: z.string().min(2, { message: "Name is required" }),
   phone: z.string().optional(),
   address: z.string().optional(),
 });
@@ -41,7 +40,6 @@ export default function Profile() {
     },
   });
 
-  // Update form if user data loads after initial mount
   useEffect(() => {
     if (user) {
       form.reset({
@@ -54,19 +52,19 @@ export default function Profile() {
 
   const onSubmit = (values: z.infer<typeof profileSchema>) => {
     updateUser.mutate(
-      { data: values },
+      { id: user!.id, data: values },
       {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
           toast({
             title: "Profile Updated",
-            description: "Your profile information has been saved.",
+            description: "Your information has been securely updated.",
           });
         },
         onError: (error) => {
           toast({
             title: "Update Failed",
-            description: error.message || "Failed to update profile.",
+            description: "Unable to update profile. Please try again.",
             variant: "destructive",
           });
         }
@@ -75,107 +73,92 @@ export default function Profile() {
   };
 
   if (isAuthLoading || !user) {
-    return <div className="container mx-auto p-12 text-center">Loading...</div>;
+    return (
+      <div className="container mx-auto px-6 md:px-12 py-16 max-w-4xl">
+        <Skeleton className="h-12 w-64 mb-16 rounded-sm" />
+        <Skeleton className="h-96 w-full rounded-sm" />
+      </div>
+    );
   }
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-3xl">
-      <h1 className="text-4xl font-serif font-bold tracking-tight mb-8">My Profile</h1>
+    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 max-w-4xl animate-fade-up">
+      <h1 className="text-4xl md:text-5xl font-serif font-light tracking-tight mb-16">Profile</h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-1">
-          <Card>
-            <CardContent className="p-6 flex flex-col items-center text-center">
-              <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl font-serif font-bold mb-4">
-                {user.name.charAt(0)}
-              </div>
-              <h3 className="font-bold text-xl">{user.name}</h3>
-              <p className="text-muted-foreground text-sm mb-4">{user.email}</p>
-              <div className="w-full bg-muted/50 rounded-lg p-3 text-sm flex justify-between items-center">
-                <span className="text-muted-foreground">Role</span>
-                <span className="font-medium capitalize">{user.role}</span>
-              </div>
-            </CardContent>
-          </Card>
+      <div className="bg-card border border-border/50 rounded-sm p-8 md:p-12">
+        <div className="mb-10 pb-10 border-b border-border/50 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+          <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center text-3xl font-serif text-muted-foreground shrink-0 border border-border/50">
+            {user.name.charAt(0)}
+          </div>
+          <div>
+            <h2 className="text-2xl font-serif mb-2">{user.name}</h2>
+            <p className="text-muted-foreground font-light">{user.email}</p>
+            <div className="mt-4 inline-flex items-center px-3 py-1 border border-border bg-[#faf9f5] rounded-sm text-xs font-semibold tracking-widest uppercase">
+              {user.role} Member
+            </div>
+          </div>
         </div>
 
-        <div className="md:col-span-2">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl font-serif">Personal Information</CardTitle>
-              <CardDescription>Update your contact and shipping details.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <UserIcon className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input className="pl-9" {...field} />
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div className="space-y-2">
-                    <FormLabel>Email Address</FormLabel>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input className="pl-9 bg-muted" disabled value={user.email} />
-                    </div>
-                    <p className="text-[0.8rem] text-muted-foreground">Email cannot be changed.</p>
-                  </div>
+        <h3 className="text-sm font-semibold tracking-widest uppercase text-muted-foreground mb-8">Personal Information</h3>
+        
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Name</FormLabel>
+                    <FormControl>
+                      <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <div className="space-y-2">
+                <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email</FormLabel>
+                <Input className="h-12 rounded-sm border-border bg-muted/50 text-muted-foreground" disabled value={user.email} />
+              </div>
+            </div>
 
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Phone Number</FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input className="pl-9" placeholder="Add phone number" {...field} />
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Contact Number</FormLabel>
+                  <FormControl>
+                    <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-                  <FormField
-                    control={form.control}
-                    name="address"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Default Shipping Address</FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input className="pl-9" placeholder="Add complete address" {...field} />
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+            <FormField
+              control={form.control}
+              name="address"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Primary Residence</FormLabel>
+                  <FormControl>
+                    <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-                  <Button type="submit" disabled={updateUser.isPending}>
-                    {updateUser.isPending ? "Saving..." : "Save Changes"}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-        </div>
+            <div className="pt-6">
+              <Button type="submit" className="h-12 px-10 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90" disabled={updateUser.isPending}>
+                {updateUser.isPending ? "Updating..." : "Update Details"}
+              </Button>
+            </div>
+          </form>
+        </Form>
       </div>
     </div>
   );

@@ -27,9 +27,7 @@ export default function AdminOrders() {
   const queryClient = useQueryClient();
 
   const { data: ordersData, isLoading } = useListOrders({
-    query: {
-      status: statusFilter !== "all" ? statusFilter : undefined,
-    }
+    status: statusFilter !== "all" ? statusFilter : undefined,
   });
 
   const updateStatus = useUpdateOrderStatus();

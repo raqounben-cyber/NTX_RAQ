@@ -9,8 +9,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Lock, Mail } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Please enter a valid email address" }),
@@ -37,16 +35,12 @@ export default function Login() {
       {
         onSuccess: (data) => {
           login(data.token, data.user);
-          toast({
-            title: "Welcome back",
-            description: "You have successfully logged in.",
-          });
           setLocation("/");
         },
         onError: (error) => {
           toast({
-            title: "Login Failed",
-            description: error.message || "Invalid email or password",
+            title: "Authentication Failed",
+            description: "Incorrect credentials. Please verify your details.",
             variant: "destructive",
           });
         },
@@ -55,28 +49,24 @@ export default function Login() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-24 flex items-center justify-center min-h-[calc(100vh-200px)]">
-      <Card className="w-full max-w-md shadow-xl border-muted">
-        <CardHeader className="space-y-1 pb-6 text-center">
-          <CardTitle className="text-3xl font-serif font-bold tracking-tight">Welcome Back</CardTitle>
-          <CardDescription className="text-base">
-            Sign in to access your account and saved items
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="min-h-screen flex animate-fade-up">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-24 bg-background">
+        <div className="w-full max-w-md">
+          <div className="mb-12">
+            <h1 className="text-4xl font-serif font-light tracking-tight mb-4">Welcome Back</h1>
+            <p className="text-muted-foreground font-light">Access your curated selection and order history.</p>
+          </div>
+
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Address</FormLabel>
+                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email</FormLabel>
                     <FormControl>
-                      <div className="relative">
-                        <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="name@example.com" className="pl-9" {...field} />
-                      </div>
+                      <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -87,34 +77,44 @@ export default function Login() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <div className="flex justify-between items-center mb-2">
+                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">Password</FormLabel>
+                    </div>
                     <FormControl>
-                      <div className="relative">
-                        <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input type="password" placeholder="••••••••" className="pl-9" {...field} />
-                      </div>
+                      <Input type="password" placeholder="••••••••" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               
-              <Button type="submit" className="w-full h-12 text-base mt-6" disabled={loginMutation.isPending}>
-                {loginMutation.isPending ? "Signing in..." : "Sign In"}
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <Button type="submit" className="w-full h-14 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90 mt-8" disabled={loginMutation.isPending}>
+                {loginMutation.isPending ? "Authenticating..." : "Sign In"}
               </Button>
             </form>
           </Form>
-        </CardContent>
-        <CardFooter className="flex flex-col border-t p-6 mt-2">
-          <div className="text-sm text-center text-muted-foreground w-full">
-            Don't have an account?{" "}
-            <Link href="/register" className="text-primary font-semibold hover:underline decoration-primary underline-offset-4">
-              Create one now
+          
+          <div className="mt-12 pt-8 border-t border-border/50 text-center">
+            <p className="text-sm text-muted-foreground font-light mb-4">Not part of the Atelier yet?</p>
+            <Link href="/register" className="text-xs font-semibold tracking-widest uppercase border-b border-foreground pb-1 hover:text-muted-foreground hover:border-muted-foreground transition-colors">
+              Create an Account
             </Link>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
+      
+      <div className="hidden lg:block w-1/2 relative bg-[#e6e2da]">
+        <div className="absolute inset-0 bg-black/10 z-10 mix-blend-multiply" />
+        <img 
+          src="https://images.unsplash.com/photo-1600607688969-a5bfcd646156?q=80&w=1200&auto=format&fit=crop" 
+          alt="Luxe Atelier" 
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute bottom-12 left-12 z-20 text-white">
+          <h2 className="font-serif text-3xl mb-2">The Definition of Craft</h2>
+          <p className="font-light opacity-80 tracking-wide text-sm">Discover the collection.</p>
+        </div>
+      </div>
     </div>
   );
 }

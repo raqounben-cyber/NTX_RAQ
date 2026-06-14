@@ -42,11 +42,7 @@ export default function AdminProducts() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: productsData, isLoading } = useListProducts({
-    query: {
-      search: search || undefined,
-    }
-  });
+  const { data: productsData, isLoading } = useListProducts({ search: search || undefined });
 
   const { data: categories } = useListCategories();
 
