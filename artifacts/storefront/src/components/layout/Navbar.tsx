@@ -3,9 +3,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { useGetCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { ShoppingBag, Menu, User, Search, Package, LayoutDashboard, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Badge } from "@/components/ui/badge";
 
 export function Navbar() {
   const { user, logout, isAuthenticated, isAdmin } = useAuth();
@@ -27,37 +26,38 @@ export function Navbar() {
 
   const NavLinks = () => (
     <>
-      <Link href="/products" className="text-sm font-medium tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors">
-        Collection
+      <Link href="/products" className="text-xs font-semibold tracking-widest uppercase text-white hover:text-accent transition-colors hover:border-b hover:border-accent pb-1 border-b border-transparent">
+        COLLECTION
       </Link>
-      <Link href="/categories" className="text-sm font-medium tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors">
-        Categories
+      <Link href="/categories" className="text-xs font-semibold tracking-widest uppercase text-white hover:text-accent transition-colors hover:border-b hover:border-accent pb-1 border-b border-transparent">
+        CATEGORIES
       </Link>
-      <Link href="/contact" className="text-sm font-medium tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors">
-        Atelier
+      <Link href="/products?featured=true" className="text-xs font-semibold tracking-widest uppercase text-white hover:text-accent transition-colors hover:border-b hover:border-accent pb-1 border-b border-transparent">
+        PERFORMANCE
       </Link>
     </>
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full bg-[#0A0A0A] border-b border-white/10">
       <div className="container mx-auto flex h-20 items-center justify-between px-6 md:px-12">
         <div className="flex items-center gap-8">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              <Button variant="ghost" size="icon" className="md:hidden text-white hover:bg-white/10">
+                <Menu className="h-5 w-5" strokeWidth={2} />
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] border-r-0 bg-background/95 backdrop-blur-xl">
-              <nav className="flex flex-col gap-6 mt-12">
-                <Link href="/" className="text-2xl font-bold font-serif mb-8 tracking-widest uppercase">
+            <SheetContent side="left" className="w-full sm:w-[400px] border-r border-white/10 bg-[#0A0A0A] p-0">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav className="flex flex-col gap-8 mt-24 px-12">
+                <Link href="/" className="text-4xl font-bold font-serif uppercase text-white hover:text-accent transition-colors">
                   LUXE
                 </Link>
-                <Link href="/products" className="text-lg font-serif">Collection</Link>
-                <Link href="/categories" className="text-lg font-serif">Categories</Link>
-                <Link href="/contact" className="text-lg font-serif">Atelier</Link>
+                <Link href="/products" className="text-2xl font-bold uppercase text-white hover:text-accent transition-colors">Collection</Link>
+                <Link href="/categories" className="text-2xl font-bold uppercase text-white hover:text-accent transition-colors">Categories</Link>
+                <Link href="/products?featured=true" className="text-2xl font-bold uppercase text-white hover:text-accent transition-colors">Performance</Link>
               </nav>
             </SheetContent>
           </Sheet>
@@ -68,67 +68,69 @@ export function Navbar() {
         </div>
 
         <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <span className="text-3xl font-bold font-serif tracking-widest uppercase">LUXE</span>
+          <span className="text-4xl font-bold font-serif uppercase text-white">LUXE</span>
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <Button variant="ghost" size="icon" className="hidden sm:flex hover:bg-transparent hover:opacity-70 transition-opacity">
-            <Search className="h-5 w-5" strokeWidth={1.5} />
-            <span className="sr-only">Search</span>
+          <Button variant="ghost" size="icon" className="hidden sm:flex text-white hover:bg-white/10 hover:text-accent transition-colors" asChild>
+            <Link href="/products">
+              <Search className="h-5 w-5" strokeWidth={2} />
+              <span className="sr-only">Search</span>
+            </Link>
           </Button>
 
           {isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="hover:bg-transparent hover:opacity-70 transition-opacity">
-                  <User className="h-5 w-5" strokeWidth={1.5} />
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-accent transition-colors">
+                  <User className="h-5 w-5" strokeWidth={2} />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 p-2 rounded-xl">
+              <DropdownMenuContent align="end" className="w-56 p-2 rounded-sm bg-[#1A1A1A] border-white/10 text-white">
                 <DropdownMenuLabel className="font-normal px-2 py-3">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{user?.name}</p>
-                    <p className="text-xs leading-none text-muted-foreground">{user?.email}</p>
+                    <p className="text-sm font-bold uppercase">{user?.name}</p>
+                    <p className="text-xs text-white/50">{user?.email}</p>
                   </div>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="bg-white/10" />
                 {isAdmin && (
                   <>
-                    <DropdownMenuItem onClick={() => setLocation("/admin")} className="cursor-pointer py-2 rounded-md">
-                      <LayoutDashboard className="mr-3 h-4 w-4" strokeWidth={1.5} />
-                      <span>Admin Dashboard</span>
+                    <DropdownMenuItem onClick={() => setLocation("/admin")} className="cursor-pointer py-2 focus:bg-accent focus:text-white rounded-sm">
+                      <LayoutDashboard className="mr-3 h-4 w-4" strokeWidth={2} />
+                      <span className="font-bold uppercase text-xs tracking-wider">Admin Dashboard</span>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
+                    <DropdownMenuSeparator className="bg-white/10" />
                   </>
                 )}
-                <DropdownMenuItem onClick={() => setLocation("/profile")} className="cursor-pointer py-2 rounded-md">
-                  <User className="mr-3 h-4 w-4" strokeWidth={1.5} />
-                  <span>Profile</span>
+                <DropdownMenuItem onClick={() => setLocation("/profile")} className="cursor-pointer py-2 focus:bg-accent focus:text-white rounded-sm">
+                  <User className="mr-3 h-4 w-4" strokeWidth={2} />
+                  <span className="font-bold uppercase text-xs tracking-wider">Profile</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLocation("/orders")} className="cursor-pointer py-2 rounded-md">
-                  <Package className="mr-3 h-4 w-4" strokeWidth={1.5} />
-                  <span>Orders</span>
+                <DropdownMenuItem onClick={() => setLocation("/orders")} className="cursor-pointer py-2 focus:bg-accent focus:text-white rounded-sm">
+                  <Package className="mr-3 h-4 w-4" strokeWidth={2} />
+                  <span className="font-bold uppercase text-xs tracking-wider">Orders</span>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer py-2 rounded-md text-destructive focus:text-destructive">
-                  <LogOut className="mr-3 h-4 w-4" strokeWidth={1.5} />
-                  <span>Log out</span>
+                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer py-2 text-accent focus:bg-accent focus:text-white rounded-sm">
+                  <LogOut className="mr-3 h-4 w-4" strokeWidth={2} />
+                  <span className="font-bold uppercase text-xs tracking-wider">Log out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <div className="hidden sm:flex items-center gap-4 text-sm font-medium tracking-wide uppercase">
-              <Link href="/login" className="text-muted-foreground hover:text-foreground transition-colors">Sign In</Link>
+            <div className="hidden sm:flex items-center gap-4 text-xs font-bold tracking-widest uppercase">
+              <Link href="/login" className="text-white hover:text-accent transition-colors">Sign In</Link>
             </div>
           )}
 
           <Link href="/cart">
-            <Button variant="ghost" size="icon" className="relative hover:bg-transparent hover:opacity-70 transition-opacity">
-              <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+            <Button variant="ghost" size="icon" className="relative text-white hover:bg-white/10 hover:text-accent transition-colors">
+              <ShoppingBag className="h-5 w-5" strokeWidth={2} />
               {itemCount > 0 && (
-                <Badge className="absolute top-1 right-1 h-4 w-4 flex items-center justify-center p-0 rounded-full text-[10px] bg-primary text-primary-foreground border-none">
+                <div className="absolute top-1 right-1 h-4 w-4 flex items-center justify-center p-0 rounded-full text-[10px] font-bold bg-accent text-white border-none">
                   {itemCount}
-                </Badge>
+                </div>
               )}
               <span className="sr-only">Cart</span>
             </Button>

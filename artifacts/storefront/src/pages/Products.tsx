@@ -52,15 +52,15 @@ export default function Products() {
   const FiltersContent = () => (
     <div className="space-y-12">
       <div className="space-y-6">
-        <Label className="text-xs tracking-widest uppercase font-semibold text-muted-foreground">Category</Label>
+        <Label className="text-xs tracking-widest uppercase font-bold text-white/50">Category</Label>
         <Select value={categoryId} onValueChange={setCategoryId}>
-          <SelectTrigger className="w-full rounded-sm h-12">
-            <SelectValue placeholder="All Categories" />
+          <SelectTrigger className="w-full rounded-none h-12 bg-[#1A1A1A] border-white/10 text-white font-bold uppercase tracking-wider">
+            <SelectValue placeholder="ALL CATEGORIES" />
           </SelectTrigger>
-          <SelectContent className="rounded-sm">
-            <SelectItem value="all" className="rounded-sm cursor-pointer">All Categories</SelectItem>
+          <SelectContent className="rounded-none bg-[#1A1A1A] border-white/10 text-white">
+            <SelectItem value="all" className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">ALL CATEGORIES</SelectItem>
             {categories?.map((cat) => (
-              <SelectItem key={cat.id} value={cat.id.toString()} className="rounded-sm cursor-pointer">{cat.name}</SelectItem>
+              <SelectItem key={cat.id} value={cat.id.toString()} className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">{cat.name}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -68,8 +68,8 @@ export default function Products() {
 
       <div className="space-y-6">
         <div className="flex justify-between items-end">
-          <Label className="text-xs tracking-widest uppercase font-semibold text-muted-foreground">Price Range</Label>
-          <span className="text-sm font-mono text-foreground">{priceRange[0]} ر.س - {priceRange[1]}{priceRange[1] === 50000 ? '+' : ''} ر.س</span>
+          <Label className="text-xs tracking-widest uppercase font-bold text-white/50">Price Range</Label>
+          <span className="text-sm font-bold text-accent tracking-wider">{priceRange[0]} - {priceRange[1]}{priceRange[1] === 50000 ? '+' : ''}</span>
         </div>
         <Slider
           value={priceRange}
@@ -81,19 +81,17 @@ export default function Products() {
         />
       </div>
 
-      <Button variant="outline" className="w-full h-12 rounded-sm text-xs tracking-widest uppercase" onClick={clearFilters}>
+      <Button variant="outline" className="w-full h-12 rounded-none text-xs tracking-widest uppercase font-bold border-white/10 text-white hover:bg-white/10" onClick={clearFilters}>
         Clear Filters
       </Button>
     </div>
   );
 
   return (
-    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24">
-      <div className="flex flex-col items-center text-center mb-16 md:mb-24 animate-fade-up">
-        <h1 className="text-4xl md:text-6xl font-serif tracking-tight mb-6">The Collection</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl font-light">
-          A meticulously curated selection of exceptional pieces, designed to stand the test of time.
-        </p>
+    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 bg-[#0A0A0A] min-h-screen">
+      <div className="mb-16 md:mb-24 animate-fade-up">
+        <div className="w-12 h-1 bg-accent mb-6" />
+        <h1 className="text-5xl md:text-7xl font-serif font-bold uppercase text-white tracking-tight">THE COLLECTION</h1>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-12 xl:gap-20">
@@ -106,12 +104,12 @@ export default function Products() {
 
         {/* Main Content */}
         <div className="flex-1 min-w-0">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-6 border-b border-white/10 pb-6">
             <form onSubmit={handleSearch} className="relative w-full sm:max-w-sm">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" strokeWidth={2} />
               <Input 
-                placeholder="Search pieces..." 
-                className="pl-11 h-12 rounded-sm bg-transparent border-border focus-visible:ring-1 focus-visible:ring-foreground"
+                placeholder="SEARCH GEAR..." 
+                className="pl-11 h-12 rounded-none bg-[#1A1A1A] border-white/10 text-white font-bold uppercase tracking-wider focus-visible:ring-1 focus-visible:ring-accent placeholder:text-white/30"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -123,26 +121,26 @@ export default function Products() {
                 setSortBy(s);
                 setSortOrder(o);
               }}>
-                <SelectTrigger className="w-full sm:w-[200px] h-12 rounded-sm bg-transparent">
-                  <SelectValue placeholder="Sort by" />
+                <SelectTrigger className="w-full sm:w-[220px] h-12 rounded-none bg-[#1A1A1A] border-white/10 text-white font-bold uppercase tracking-wider">
+                  <SelectValue placeholder="SORT BY" />
                 </SelectTrigger>
-                <SelectContent className="rounded-sm">
-                  <SelectItem value="createdAt-desc" className="rounded-sm cursor-pointer">New Arrivals</SelectItem>
-                  <SelectItem value="price-asc" className="rounded-sm cursor-pointer">Price: Ascending</SelectItem>
-                  <SelectItem value="price-desc" className="rounded-sm cursor-pointer">Price: Descending</SelectItem>
-                  <SelectItem value="name-asc" className="rounded-sm cursor-pointer">Alphabetical</SelectItem>
+                <SelectContent className="rounded-none bg-[#1A1A1A] border-white/10 text-white">
+                  <SelectItem value="createdAt-desc" className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">New Arrivals</SelectItem>
+                  <SelectItem value="price-asc" className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">Price: Ascending</SelectItem>
+                  <SelectItem value="price-desc" className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">Price: Descending</SelectItem>
+                  <SelectItem value="name-asc" className="font-bold uppercase tracking-wider focus:bg-accent focus:text-white cursor-pointer">Alphabetical</SelectItem>
                 </SelectContent>
               </Select>
 
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="icon" className="lg:hidden h-12 w-12 shrink-0 rounded-sm">
-                    <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
+                  <Button variant="outline" size="icon" className="lg:hidden h-12 w-12 shrink-0 rounded-none border-white/10 text-white bg-[#1A1A1A]">
+                    <SlidersHorizontal className="h-4 w-4" strokeWidth={2} />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-[#0A0A0A] border-l border-white/10 p-6">
                   <SheetHeader className="mb-10">
-                    <SheetTitle className="font-serif text-2xl">Refine</SheetTitle>
+                    <SheetTitle className="font-serif font-bold uppercase text-2xl text-white">FILTERS</SheetTitle>
                   </SheetHeader>
                   <FiltersContent />
                 </SheetContent>
@@ -151,45 +149,45 @@ export default function Products() {
           </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 gap-y-12 xl:gap-8 xl:gap-y-16">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="flex flex-col space-y-4">
-                  <Skeleton className="aspect-[3/4] w-full rounded-sm" />
-                  <Skeleton className="h-5 w-2/3 rounded-sm" />
-                  <Skeleton className="h-4 w-1/3 rounded-sm" />
+                  <Skeleton className="aspect-[3/4] w-full rounded-none bg-[#1A1A1A]" />
+                  <Skeleton className="h-5 w-2/3 rounded-none bg-[#1A1A1A]" />
+                  <Skeleton className="h-4 w-1/3 rounded-none bg-[#1A1A1A]" />
                 </div>
               ))}
             </div>
           ) : productsData?.products.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-32 px-6 text-center">
-              <Package className="h-16 w-16 text-border mb-6 stroke-[1]" />
-              <h3 className="text-2xl font-serif mb-4">No pieces found</h3>
-              <p className="text-muted-foreground mb-10 max-w-md font-light">
-                We couldn't find any pieces matching your current refinement criteria. Please adjust your selections.
+            <div className="flex flex-col items-center justify-center py-32 px-6 text-center bg-[#1A1A1A]">
+              <Package className="h-16 w-16 text-white/20 mb-6" />
+              <h3 className="text-3xl font-serif font-bold uppercase text-white mb-4">No Gear Found</h3>
+              <p className="text-white/50 mb-10 font-bold uppercase tracking-wider">
+                We couldn't find any items matching your criteria.
               </p>
-              <Button onClick={clearFilters} className="h-12 px-8 rounded-sm text-xs tracking-widest uppercase">
-                Clear All Filters
+              <Button onClick={clearFilters} className="h-14 px-10 rounded-none bg-accent text-white font-bold tracking-widest uppercase hover:bg-accent/90">
+                Clear Filters
               </Button>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 gap-y-12 xl:gap-8 xl:gap-y-16">
                 {productsData?.products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
               
               {productsData && productsData.totalPages > 1 && (
-                <div className="flex justify-center mt-24 border-t border-border pt-12">
+                <div className="flex justify-center mt-24 border-t border-white/10 pt-12">
                   <div className="flex items-center gap-6">
-                    <Button variant="ghost" disabled={productsData.page === 1} className="text-xs tracking-widest uppercase">
-                      Previous
+                    <Button variant="outline" disabled={productsData.page === 1} className="h-12 px-6 rounded-none text-xs tracking-widest uppercase font-bold border-white/10 text-white bg-[#1A1A1A] hover:bg-white/10 hover:text-white">
+                      PREV
                     </Button>
-                    <span className="text-sm font-medium px-4 font-mono">
+                    <span className="text-sm font-bold tracking-wider text-white">
                       {productsData.page} / {productsData.totalPages}
                     </span>
-                    <Button variant="ghost" disabled={productsData.page === productsData.totalPages} className="text-xs tracking-widest uppercase">
-                      Next
+                    <Button variant="outline" disabled={productsData.page === productsData.totalPages} className="h-12 px-6 rounded-none text-xs tracking-widest uppercase font-bold border-white/10 text-white bg-[#1A1A1A] hover:bg-white/10 hover:text-white">
+                      NEXT
                     </Button>
                   </div>
                 </div>

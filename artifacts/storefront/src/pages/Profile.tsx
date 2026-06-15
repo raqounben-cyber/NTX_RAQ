@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Skeleton } from "@/components/ui/skeleton";
 
 const profileSchema = z.object({
-  name: z.string().min(2, { message: "Name is required" }),
+  name: z.string().min(2, { message: "REQUIRED" }),
   phone: z.string().optional(),
   address: z.string().optional(),
 });
@@ -57,14 +57,14 @@ export default function Profile() {
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
           toast({
-            title: "Profile Updated",
-            description: "Your information has been securely updated.",
+            title: "PROFILE UPDATED",
+            description: "DATA SYNCED.",
           });
         },
         onError: (error) => {
           toast({
-            title: "Update Failed",
-            description: "Unable to update profile. Please try again.",
+            title: "UPDATE FAILED",
+            description: "UNABLE TO SYNC DATA.",
             variant: "destructive",
           });
         }
@@ -74,53 +74,53 @@ export default function Profile() {
 
   if (isAuthLoading || !user) {
     return (
-      <div className="container mx-auto px-6 md:px-12 py-16 max-w-4xl">
-        <Skeleton className="h-12 w-64 mb-16 rounded-sm" />
-        <Skeleton className="h-96 w-full rounded-sm" />
+      <div className="container mx-auto px-6 md:px-12 py-16 max-w-4xl bg-[#0A0A0A] min-h-screen">
+        <Skeleton className="h-16 w-64 mb-16 rounded-none bg-[#1A1A1A]" />
+        <Skeleton className="h-96 w-full rounded-none bg-[#1A1A1A]" />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 max-w-4xl animate-fade-up">
-      <h1 className="text-4xl md:text-5xl font-serif font-light tracking-tight mb-16">Profile</h1>
+    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 max-w-4xl animate-fade-up bg-[#0A0A0A] min-h-screen">
+      <h1 className="text-5xl md:text-7xl font-serif font-bold uppercase tracking-tight text-white mb-16">PROFILE</h1>
 
-      <div className="bg-card border border-border/50 rounded-sm p-8 md:p-12">
-        <div className="mb-10 pb-10 border-b border-border/50 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-          <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center text-3xl font-serif text-muted-foreground shrink-0 border border-border/50">
-            {user.name.charAt(0)}
+      <div className="bg-[#1A1A1A] p-8 md:p-12">
+        <div className="mb-12 pb-12 border-b border-white/10 flex flex-col md:flex-row items-center gap-10 text-center md:text-left">
+          <div className="w-32 h-32 rounded-full bg-accent flex items-center justify-center text-5xl font-serif font-bold text-white shrink-0">
+            {user.name.charAt(0).toUpperCase()}
           </div>
           <div>
-            <h2 className="text-2xl font-serif mb-2">{user.name}</h2>
-            <p className="text-muted-foreground font-light">{user.email}</p>
-            <div className="mt-4 inline-flex items-center px-3 py-1 border border-border bg-[#faf9f5] rounded-sm text-xs font-semibold tracking-widest uppercase">
-              {user.role} Member
+            <h2 className="text-4xl font-serif font-bold uppercase text-white mb-3">{user.name}</h2>
+            <p className="text-white/50 font-bold uppercase tracking-wider text-sm mb-6">{user.email}</p>
+            <div className="inline-flex items-center px-4 py-2 border border-accent text-accent text-xs font-bold tracking-widest uppercase">
+              {user.role} CLEARANCE
             </div>
           </div>
         </div>
 
-        <h3 className="text-sm font-semibold tracking-widest uppercase text-muted-foreground mb-8">Personal Information</h3>
+        <h3 className="text-sm font-bold tracking-widest uppercase text-white/50 mb-10">CORE DATA</h3>
         
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Name</FormLabel>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">FULL NAME</FormLabel>
                     <FormControl>
-                      <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input className="h-14 rounded-none border-white/20 bg-[#0A0A0A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
               
               <div className="space-y-2">
-                <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email</FormLabel>
-                <Input className="h-12 rounded-sm border-border bg-muted/50 text-muted-foreground" disabled value={user.email} />
+                <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">EMAIL (LOCKED)</FormLabel>
+                <Input className="h-14 rounded-none border-white/10 bg-[#0A0A0A]/50 text-white/50 font-bold uppercase" disabled value={user.email} />
               </div>
             </div>
 
@@ -129,11 +129,11 @@ export default function Profile() {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Contact Number</FormLabel>
+                  <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">CONTACT NUMBER</FormLabel>
                   <FormControl>
-                    <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                    <Input className="h-14 rounded-none border-white/20 bg-[#0A0A0A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                 </FormItem>
               )}
             />
@@ -143,18 +143,18 @@ export default function Profile() {
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Primary Residence</FormLabel>
+                  <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">PRIMARY HQ</FormLabel>
                   <FormControl>
-                    <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                    <Input className="h-14 rounded-none border-white/20 bg-[#0A0A0A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                 </FormItem>
               )}
             />
 
-            <div className="pt-6">
-              <Button type="submit" className="h-12 px-10 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90" disabled={updateUser.isPending}>
-                {updateUser.isPending ? "Updating..." : "Update Details"}
+            <div className="pt-8">
+              <Button type="submit" className="h-16 px-12 text-sm tracking-widest uppercase font-bold rounded-none bg-accent text-white hover:bg-accent/90 w-full sm:w-auto" disabled={updateUser.isPending}>
+                {updateUser.isPending ? "SYNCING..." : "SAVE CHANGES"}
               </Button>
             </div>
           </form>

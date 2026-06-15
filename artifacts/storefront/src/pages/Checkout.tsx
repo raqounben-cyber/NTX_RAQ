@@ -15,11 +15,11 @@ import { Separator } from "@/components/ui/separator";
 import { formatCurrency } from "@/lib/utils";
 
 const checkoutSchema = z.object({
-  shippingName: z.string().min(2, { message: "Name is required" }),
-  shippingEmail: z.string().email({ message: "Valid email is required" }),
-  shippingPhone: z.string().min(5, { message: "Phone number is required" }),
-  shippingAddress: z.string().min(10, { message: "Full address is required" }),
-  shippingCity: z.string().min(2, { message: "City is required" }),
+  shippingName: z.string().min(2, { message: "REQUIRED" }),
+  shippingEmail: z.string().email({ message: "INVALID EMAIL" }),
+  shippingPhone: z.string().min(5, { message: "REQUIRED" }),
+  shippingAddress: z.string().min(10, { message: "REQUIRED" }),
+  shippingCity: z.string().min(2, { message: "REQUIRED" }),
   notes: z.string().optional(),
 });
 
@@ -32,8 +32,9 @@ export default function Checkout() {
   useEffect(() => {
     if (!isAuthLoading && !isAuthenticated) {
       toast({
-        title: "Authentication Required",
-        description: "Please log in to proceed with checkout",
+        title: "AUTHENTICATION REQUIRED",
+        description: "PLEASE LOG IN TO PROCEED.",
+        variant: "destructive"
       });
       setLocation("/login");
     }
@@ -64,8 +65,8 @@ export default function Checkout() {
   const onSubmit = (values: z.infer<typeof checkoutSchema>) => {
     if (!cart || cart.items.length === 0) {
       toast({
-        title: "Empty Bag",
-        description: "Your bag is empty. Please select pieces before checking out.",
+        title: "EMPTY BAG",
+        description: "ADD GEAR BEFORE CHECKOUT.",
         variant: "destructive"
       });
       return;
@@ -79,8 +80,8 @@ export default function Checkout() {
             onSuccess: () => {
               queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() });
               toast({
-                title: "Order Placed Successfully",
-                description: `Your order #${order.id} has been confirmed.`,
+                title: "ORDER CONFIRMED",
+                description: `ORDER #${order.id} PROCESSING.`,
               });
               setLocation(`/orders/${order.id}`);
             }
@@ -88,8 +89,8 @@ export default function Checkout() {
         },
         onError: (error) => {
           toast({
-            title: "Checkout Failed",
-            description: error.message || "Failed to process your order. Please try again.",
+            title: "CHECKOUT FAILED",
+            description: error.message || "UNABLE TO PROCESS ORDER.",
             variant: "destructive",
           });
         }
@@ -98,176 +99,170 @@ export default function Checkout() {
   };
 
   if (isAuthLoading || isCartLoading) {
-    return <div className="container mx-auto p-12 text-center">Loading...</div>;
+    return <div className="container mx-auto p-12 text-center text-white font-bold tracking-widest uppercase">LOADING...</div>;
   }
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="container mx-auto px-6 py-32 text-center max-w-lg animate-fade-up">
-        <h1 className="text-4xl font-serif font-light mb-6">Checkout Unavailable</h1>
-        <p className="text-muted-foreground mb-10 font-light">Your selection is currently empty.</p>
-        <Button asChild className="rounded-sm h-12 px-8 tracking-widest text-xs uppercase"><Link href="/products">Return to Collection</Link></Button>
+      <div className="container mx-auto px-6 py-32 text-center flex flex-col items-center bg-[#0A0A0A] min-h-screen">
+        <h1 className="text-5xl font-serif font-bold uppercase tracking-tight text-white mb-6">CHECKOUT UNAVAILABLE</h1>
+        <p className="text-white/50 mb-12 font-bold uppercase tracking-wider">CART IS EMPTY.</p>
+        <Button asChild className="h-16 px-12 rounded-none bg-accent text-white font-bold tracking-widest uppercase hover:bg-accent/90"><Link href="/products">SHOP COLLECTION</Link></Button>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 animate-fade-up">
-      <h1 className="text-4xl md:text-5xl font-serif font-light tracking-tight mb-16 text-center">Secure Checkout</h1>
+    <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 animate-fade-up bg-[#0A0A0A] min-h-screen">
+      <h1 className="text-5xl md:text-7xl font-serif font-bold uppercase tracking-tight text-white mb-16 text-center">CHECKOUT</h1>
       
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24 max-w-7xl mx-auto">
         <div className="lg:col-span-7 xl:col-span-8">
-          <div className="bg-transparent">
-            <h2 className="text-xs font-semibold tracking-widest uppercase text-muted-foreground border-b border-border/50 pb-4 mb-10">Delivery Details</h2>
-            
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" id="checkout-form">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <FormField
-                    control={form.control}
-                    name="shippingName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Name</FormLabel>
-                        <FormControl>
-                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="shippingEmail"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email Address</FormLabel>
-                        <FormControl>
-                          <Input type="email" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <FormField
-                    control={form.control}
-                    name="shippingPhone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Contact Number</FormLabel>
-                        <FormControl>
-                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="shippingCity"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">City / Emirate</FormLabel>
-                        <FormControl>
-                          <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
+          <h2 className="text-2xl font-serif font-bold uppercase tracking-tight text-white mb-10 border-b border-white/10 pb-4">DELIVERY INFO</h2>
+          
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" id="checkout-form">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
-                  name="shippingAddress"
+                  name="shippingName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Address</FormLabel>
+                      <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">FULL NAME</FormLabel>
                       <FormControl>
-                        <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" placeholder="Building, Street, Area" {...field} />
+                        <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                     </FormItem>
                   )}
                 />
-
                 <FormField
                   control={form.control}
-                  name="notes"
+                  name="shippingEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Concierge Notes (Optional)</FormLabel>
+                      <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">EMAIL</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Special instructions for delivery..." className="resize-none min-h-[100px] rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground p-4" {...field} />
+                        <Input type="email" className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                     </FormItem>
                   )}
                 />
-              </form>
-            </Form>
-          </div>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="shippingPhone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">PHONE</FormLabel>
+                      <FormControl>
+                        <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
+                      </FormControl>
+                      <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="shippingCity"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">CITY</FormLabel>
+                      <FormControl>
+                        <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
+                      </FormControl>
+                      <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="shippingAddress"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">STREET ADDRESS</FormLabel>
+                    <FormControl>
+                      <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
+                    </FormControl>
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">DELIVERY NOTES (OPTIONAL)</FormLabel>
+                    <FormControl>
+                      <Textarea className="resize-none min-h-[120px] rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent p-4" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </form>
+          </Form>
         </div>
         
         <div className="lg:col-span-5 xl:col-span-4">
-          <div className="bg-[#faf9f5] border border-border/50 rounded-sm p-8 md:p-10 sticky top-32">
-            <h2 className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-8 border-b border-border/50 pb-4">Order Summary</h2>
+          <div className="bg-[#1A1A1A] p-8 md:p-10 sticky top-32">
+            <h2 className="text-2xl font-serif font-bold uppercase tracking-tight text-white mb-8 border-b border-white/10 pb-4">ORDER SUMMARY</h2>
             
-            <div className="space-y-6 mb-10 max-h-[40vh] overflow-y-auto pr-4 scrollbar-hide">
+            <div className="space-y-6 mb-10 max-h-[40vh] overflow-y-auto pr-2 scrollbar-hide">
               {cart.items.map((item) => (
-                <div key={item.id} className="flex gap-6">
-                  <div className="w-20 h-24 rounded-sm overflow-hidden bg-[#f0eee4] shrink-0 border border-border/30">
+                <div key={item.id} className="flex gap-4">
+                  <div className="w-20 h-24 bg-[#0A0A0A] shrink-0 border border-white/10">
                     <img 
-                      src={item.product.images?.[0] || "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=200"} 
+                      src={item.product.images?.[0] || "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=200"} 
                       alt={item.product.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-center">
-                    <span className="font-serif text-lg leading-tight line-clamp-2 mb-1">{item.product.name}</span>
-                    <span className="text-xs text-muted-foreground mb-2">Qty: {item.quantity}</span>
-                    <span className="font-medium tracking-wide text-sm">{formatCurrency(item.product.price * item.quantity)}</span>
+                    <span className="font-bold uppercase text-white line-clamp-2 text-sm mb-1">{item.product.name}</span>
+                    <span className="text-xs font-bold text-white/50 mb-2 tracking-wider">QTY: {item.quantity}</span>
+                    <span className="font-bold tracking-wider text-accent text-sm">{formatCurrency(item.product.price * item.quantity)}</span>
                   </div>
                 </div>
               ))}
             </div>
             
-            <Separator className="bg-border/50 mb-6" />
+            <Separator className="bg-white/10 mb-8" />
             
-            <div className="space-y-4 text-sm font-light mb-8">
+            <div className="space-y-4 text-sm font-bold uppercase tracking-wider mb-8">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-medium tracking-wide">{formatCurrency(cart.subtotal)}</span>
+                <span className="text-white/50">SUBTOTAL</span>
+                <span className="text-white">{formatCurrency(cart.subtotal)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Shipping</span>
-                <span className="font-medium">Complimentary</span>
+                <span className="text-white/50">SHIPPING</span>
+                <span className="text-accent">FREE</span>
               </div>
             </div>
             
-            <Separator className="bg-border/50 mb-6" />
+            <Separator className="bg-white/10 mb-8" />
             
             <div className="flex justify-between items-end mb-10">
-              <span className="font-serif text-xl">Total</span>
-              <span className="font-serif text-2xl tracking-wide">{formatCurrency(cart.total)}</span>
+              <span className="font-serif font-bold text-3xl uppercase text-white">TOTAL</span>
+              <span className="font-serif font-bold text-4xl tracking-wider text-accent">{formatCurrency(cart.total)}</span>
             </div>
             
             <Button 
               type="submit" 
               form="checkout-form" 
               size="lg" 
-              className="w-full h-14 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90 transition-all"
+              className="w-full h-16 text-sm tracking-widest uppercase font-bold rounded-none bg-accent text-white hover:bg-accent/90 transition-all"
               disabled={createOrder.isPending}
             >
-              {createOrder.isPending ? "Processing..." : "Confirm Purchase"}
+              {createOrder.isPending ? "PROCESSING..." : "SUBMIT ORDER"}
             </Button>
-            
-            <p className="text-[10px] uppercase tracking-widest text-center text-muted-foreground mt-6 font-light leading-relaxed">
-              By confirming, you accept our bespoke terms of service and privacy policy.
-            </p>
           </div>
         </div>
       </div>

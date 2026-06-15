@@ -11,8 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  password: z.string().min(1, { message: "Password is required" }),
+  email: z.string().email({ message: "INVALID EMAIL" }),
+  password: z.string().min(1, { message: "REQUIRED" }),
 });
 
 export default function Login() {
@@ -39,8 +39,8 @@ export default function Login() {
         },
         onError: (error) => {
           toast({
-            title: "Authentication Failed",
-            description: "Incorrect credentials. Please verify your details.",
+            title: "ACCESS DENIED",
+            description: "INVALID CREDENTIALS.",
             variant: "destructive",
           });
         },
@@ -49,12 +49,29 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex animate-fade-up">
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-24 bg-background">
+    <div className="min-h-screen flex animate-fade-up bg-[#0A0A0A]">
+      <div className="hidden lg:block w-1/2 relative bg-[#0A0A0A]">
+        <img 
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070" 
+          alt="Luxe Performance" 
+          className="w-full h-full object-cover object-center opacity-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 flex flex-col justify-end p-16">
+          <h2 className="font-serif text-7xl font-bold uppercase text-white mb-6 leading-none">LUXE</h2>
+          <p className="font-bold uppercase tracking-widest text-accent text-xl">NO EXCUSES. JUST EXECUTION.</p>
+        </div>
+      </div>
+
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-24 border-l border-white/10">
         <div className="w-full max-w-md">
+          <div className="mb-16 lg:hidden">
+            <h2 className="font-serif text-6xl font-bold uppercase text-white text-center">LUXE</h2>
+          </div>
+          
           <div className="mb-12">
-            <h1 className="text-4xl font-serif font-light tracking-tight mb-4">Welcome Back</h1>
-            <p className="text-muted-foreground font-light">Access your curated selection and order history.</p>
+            <h1 className="text-4xl font-serif font-bold uppercase tracking-tight text-white mb-4">ACCESS PORTAL</h1>
+            <p className="text-white/50 font-bold uppercase tracking-wider text-sm">AUTHENTICATE TO CONTINUE.</p>
           </div>
 
           <Form {...form}>
@@ -64,11 +81,11 @@ export default function Login() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email</FormLabel>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">EMAIL</FormLabel>
                     <FormControl>
-                      <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
@@ -77,42 +94,27 @@ export default function Login() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <div className="flex justify-between items-center mb-2">
-                      <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">Password</FormLabel>
-                    </div>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">PASSWORD</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input type="password" placeholder="••••••••" className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
               
-              <Button type="submit" className="w-full h-14 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90 mt-8" disabled={loginMutation.isPending}>
-                {loginMutation.isPending ? "Authenticating..." : "Sign In"}
+              <Button type="submit" className="w-full h-16 text-sm tracking-widest uppercase font-bold rounded-none bg-accent text-white hover:bg-accent/90 mt-8" disabled={loginMutation.isPending}>
+                {loginMutation.isPending ? "AUTHENTICATING..." : "ENTER"}
               </Button>
             </form>
           </Form>
           
-          <div className="mt-12 pt-8 border-t border-border/50 text-center">
-            <p className="text-sm text-muted-foreground font-light mb-4">Not part of the Atelier yet?</p>
-            <Link href="/register" className="text-xs font-semibold tracking-widest uppercase border-b border-foreground pb-1 hover:text-muted-foreground hover:border-muted-foreground transition-colors">
-              Create an Account
+          <div className="mt-12 pt-8 border-t border-white/10 text-center">
+            <p className="text-sm text-white/50 font-bold uppercase tracking-wider mb-4">NEW TO LUXE?</p>
+            <Link href="/register" className="text-sm font-bold tracking-widest uppercase text-accent hover:text-white transition-colors">
+              CREATE PROFILE
             </Link>
           </div>
-        </div>
-      </div>
-      
-      <div className="hidden lg:block w-1/2 relative bg-[#e6e2da]">
-        <div className="absolute inset-0 bg-black/10 z-10 mix-blend-multiply" />
-        <img 
-          src="https://images.unsplash.com/photo-1600607688969-a5bfcd646156?q=80&w=1200&auto=format&fit=crop" 
-          alt="Luxe Atelier" 
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute bottom-12 left-12 z-20 text-white">
-          <h2 className="font-serif text-3xl mb-2">The Definition of Craft</h2>
-          <p className="font-light opacity-80 tracking-wide text-sm">Discover the collection.</p>
         </div>
       </div>
     </div>

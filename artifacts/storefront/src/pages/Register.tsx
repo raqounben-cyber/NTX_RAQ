@@ -10,9 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
 const registerSchema = z.object({
-  name: z.string().min(2, { message: "Name is required" }),
-  email: z.string().email({ message: "Valid email is required" }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+  name: z.string().min(2, { message: "REQUIRED" }),
+  email: z.string().email({ message: "INVALID EMAIL" }),
+  password: z.string().min(6, { message: "MIN 6 CHARS" }),
 });
 
 export default function Register() {
@@ -37,15 +37,15 @@ export default function Register() {
         onSuccess: (data) => {
           login(data.token, data.user);
           toast({
-            title: "Welcome to Luxe",
-            description: "Your account has been established.",
+            title: "ACCESS GRANTED",
+            description: "PROFILE INITIATED.",
           });
           setLocation("/");
         },
         onError: (error) => {
           toast({
-            title: "Registration Failed",
-            description: "Unable to create your account. Please verify details.",
+            title: "REGISTRATION FAILED",
+            description: "UNABLE TO CREATE PROFILE.",
             variant: "destructive",
           });
         },
@@ -54,26 +54,29 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex animate-fade-up">
-      <div className="hidden lg:block w-1/2 relative bg-[#f0eee4]">
-        <div className="absolute inset-0 bg-black/5 z-10" />
+    <div className="min-h-screen flex animate-fade-up bg-[#0A0A0A]">
+      <div className="hidden lg:block w-1/2 relative bg-[#0A0A0A]">
         <img 
-          src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1200&auto=format&fit=crop" 
-          alt="Interior elegance" 
-          className="w-full h-full object-cover object-center"
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070" 
+          alt="Luxe Training" 
+          className="w-full h-full object-cover object-center opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
-        <div className="absolute bottom-12 left-12 z-20 text-white max-w-sm">
-          <h2 className="font-serif text-3xl mb-4 leading-tight">Elevate your daily rituals.</h2>
-          <p className="font-light opacity-80 text-sm leading-relaxed">Join an exclusive circle of individuals who value timeless design and unparalleled craftsmanship.</p>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 flex flex-col justify-end p-16">
+          <h2 className="font-serif text-7xl font-bold uppercase text-white mb-6 leading-none">LUXE</h2>
+          <p className="font-bold uppercase tracking-widest text-accent text-xl">DEMAND THE IMPOSSIBLE.</p>
         </div>
       </div>
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-24 bg-background">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-24 border-l border-white/10">
         <div className="w-full max-w-md">
+          <div className="mb-16 lg:hidden">
+            <h2 className="font-serif text-6xl font-bold uppercase text-white text-center">LUXE</h2>
+          </div>
+          
           <div className="mb-12">
-            <h1 className="text-4xl font-serif font-light tracking-tight mb-4">Create Account</h1>
-            <p className="text-muted-foreground font-light">Establish your presence in our curated world.</p>
+            <h1 className="text-4xl font-serif font-bold uppercase tracking-tight text-white mb-4">INITIATE PROFILE</h1>
+            <p className="text-white/50 font-bold uppercase tracking-wider text-sm">JOIN THE ELITE.</p>
           </div>
 
           <Form {...form}>
@@ -83,11 +86,11 @@ export default function Register() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Full Name</FormLabel>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">FULL NAME</FormLabel>
                     <FormControl>
-                      <Input className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
@@ -96,11 +99,11 @@ export default function Register() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Email Address</FormLabel>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">EMAIL</FormLabel>
                     <FormControl>
-                      <Input type="email" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input type="email" className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold uppercase focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
@@ -109,25 +112,25 @@ export default function Register() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Password</FormLabel>
+                    <FormLabel className="text-xs uppercase font-bold tracking-widest text-white/50 mb-2 block">PASSWORD</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" className="h-12 rounded-sm border-border bg-transparent focus-visible:ring-1 focus-visible:ring-foreground" {...field} />
+                      <Input type="password" placeholder="••••••••" className="h-14 rounded-none border-white/20 bg-[#1A1A1A] text-white font-bold focus-visible:ring-1 focus-visible:ring-accent" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="text-[#FF0000] font-bold text-xs uppercase tracking-wider" />
                   </FormItem>
                 )}
               />
               
-              <Button type="submit" className="w-full h-14 text-xs tracking-widest uppercase font-semibold rounded-sm bg-foreground text-background hover:bg-foreground/90 mt-8" disabled={registerMutation.isPending}>
-                {registerMutation.isPending ? "Creating..." : "Establish Account"}
+              <Button type="submit" className="w-full h-16 text-sm tracking-widest uppercase font-bold rounded-none bg-accent text-white hover:bg-accent/90 mt-8" disabled={registerMutation.isPending}>
+                {registerMutation.isPending ? "PROCESSING..." : "SUBMIT"}
               </Button>
             </form>
           </Form>
           
-          <div className="mt-12 pt-8 border-t border-border/50 text-center">
-            <p className="text-sm text-muted-foreground font-light mb-4">Already established an account?</p>
-            <Link href="/login" className="text-xs font-semibold tracking-widest uppercase border-b border-foreground pb-1 hover:text-muted-foreground hover:border-muted-foreground transition-colors">
-              Sign In
+          <div className="mt-12 pt-8 border-t border-white/10 text-center">
+            <p className="text-sm text-white/50 font-bold uppercase tracking-wider mb-4">EXISTING PROFILE?</p>
+            <Link href="/login" className="text-sm font-bold tracking-widest uppercase text-accent hover:text-white transition-colors">
+              AUTHENTICATE
             </Link>
           </div>
         </div>

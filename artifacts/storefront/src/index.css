@@ -50,75 +50,54 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LUXE THEME */
 :root {
-  --background: 45 29% 97%; /* #faf9f5 */
-  --foreground: 24 10% 10%; /* #1c1917 */
-  
-  --border: 45 10% 85%;
-  --input: 45 10% 85%;
-  --ring: 24 10% 10%;
-
-  --card: 0 0% 100%;
-  --card-foreground: 24 10% 10%;
-  --card-border: 45 10% 92%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 24 10% 10%;
-  --popover-border: 45 10% 92%;
-
-  --primary: 24 10% 10%;
-  --primary-foreground: 45 29% 97%;
-  
-  --secondary: 45 15% 92%;
-  --secondary-foreground: 24 10% 10%;
-
-  --muted: 45 15% 92%;
-  --muted-foreground: 24 5% 45%;
-
-  --accent: 45 15% 92%;
-  --accent-foreground: 24 10% 10%;
-
+  --background: 0 0% 4%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 24 100% 50%;
+  --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --input: 0 0% 15%;
+  --ring: 24 100% 50%;
+  --radius: 0.25rem;
 
   --app-font-sans: 'Plus Jakarta Sans', sans-serif;
   --app-font-serif: 'Fraunces', serif;
   --app-font-mono: Menlo, monospace;
-  
-  --radius: 0.3rem; /* Very subtle rounding */
 }
 
 .dark {
-  --background: 24 10% 10%;
-  --foreground: 45 29% 97%;
-  
-  --border: 24 10% 20%;
-  --input: 24 10% 20%;
-  --ring: 45 29% 97%;
-
-  --card: 24 5% 12%;
-  --card-foreground: 45 29% 97%;
-  --card-border: 24 10% 15%;
-
-  --popover: 24 5% 12%;
-  --popover-foreground: 45 29% 97%;
-  --popover-border: 24 10% 15%;
-
-  --primary: 45 29% 97%;
-  --primary-foreground: 24 10% 10%;
-  
-  --secondary: 24 10% 15%;
-  --secondary-foreground: 45 29% 97%;
-
-  --muted: 24 10% 15%;
-  --muted-foreground: 45 10% 65%;
-
-  --accent: 24 10% 15%;
-  --accent-foreground: 45 29% 97%;
-
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 0 0% 98%;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 24 100% 50%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --input: 0 0% 15%;
+  --ring: 24 100% 50%;
+  --radius: 0.25rem;
 }
 
 @layer base {
@@ -128,6 +107,8 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 
   body {
@@ -135,11 +116,23 @@
   }
 
   ::selection {
-    @apply bg-primary/20 text-foreground;
+    @apply bg-accent text-accent-foreground;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-balance;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--accent));
+    border-radius: 3px;
   }
 }
 
@@ -154,9 +147,22 @@
   }
 }
 
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
 .animate-fade-up {
   animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+.animate-reveal { animation: reveal-up 0.7s ease forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
 
 .animate-delay-100 { animation-delay: 100ms; opacity: 0; }
 .animate-delay-200 { animation-delay: 200ms; opacity: 0; }
